@@ -351,7 +351,10 @@ export function AdminPage() {
         {!cloudAuthConfigured ? (
           <p className="admin-status admin-status-warn">
             Cloud auth not configured — set VITE_SUPABASE_URL and
-            VITE_SUPABASE_ANON_KEY on Vercel to enable multi-device sessions.
+            VITE_SUPABASE_ANON_KEY in Cloudflare Pages (Settings → Environment
+            variables, Production) and rebuild so Vite can bake them in. Copy
+            values from the old Vercel project or Supabase → Project Settings →
+            API (Project URL + anon/public key).
           </p>
         ) : null}
         {users.length === 0 ? (

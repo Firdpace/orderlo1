@@ -9,7 +9,7 @@ type Mode = "login" | "signup";
  * Site admin PIN protects Admin tools only (admin account only).
  */
 export function AuthGate({ children }: { children: ReactNode }) {
-  const { ready, user, login, signup } = useAuth();
+  const { ready, user, login, signup, cloudAuthConfigured } = useAuth();
   const [mode, setMode] = useState<Mode>("login");
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
@@ -60,6 +60,12 @@ export function AuthGate({ children }: { children: ReactNode }) {
             ? "用香港手機號碼同密碼登入。"
             : "註冊帳戶 — 8 位香港手機號碼 + 自訂密碼。註冊後需管理員批准。"}
         </p>
+        {!cloudAuthConfigured ? (
+          <p className="meta auth-local-only">
+            雲端登入未啟用 — 只接受本機帳戶。若你喺舊站註冊過，要等管理員喺
+            Cloudflare Pages 設定 Supabase 環境變數並重新建置後先用返同一個帳戶。
+          </p>
+        ) : null}
 
         <label>
           香港手機

@@ -147,7 +147,12 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
   const persist = (next: CatalogSnapshot) => {
     const stamped = { ...next, updatedAt: new Date().toISOString() };
     setSnapshot(stamped);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(stamped));
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(stamped));
+    } catch (err) {
+      // Large catalogs can hit quota; keep in-memory state so the UI still works.
+      console.warn("[orderlo] Catalog persist failed:", err);
+    }
   };
 
   const value = useMemo<CatalogContextValue>(() => {
